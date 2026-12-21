@@ -1,0 +1,45 @@
+name: Actualizare Curs BNR
+on:
+  schedule:
+    - cron: '15 11 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-bnr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarcă și validează XML BNR
+        run: |
+          curl --fail --show-error --silent --location \
+            --retry 3 --max-time 30 \
+            --output bnr.xml \
+            --write-out 'HTTP=%{http_code} TYPE=%{content_type} BYTES=%{size_download}\n' \
+            "https://curs.bnr.ro/nbrfxrates.xml"
+
+          test -s bnr.xml || { echo "Răspunsul BNR este gol"; exit 1; }
+          head -c 300 bnr.xml
+          echo
+
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          root = ET.parse("bnr.xml").getroot()
+          if not root.tag.endswith("DataSet"):
+              raise SystemExit(f"Rădăcină XML neașteptată: {root.tag}")
+          PY
+
+      - name: Salvează în proiect
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add bnr.xml
+          if git diff --cached --quiet; then
+            echo "Cursul BNR nu s-a modificat."
+            exit 0
+          fi
+          git commit -m "Update curs BNR"
+          git push
