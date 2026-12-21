@@ -1,134 +1,337 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site-ul meu cu Curs BNR</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f4f6f9;
-            color: #333;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            gap: 24px;
-            align-items: flex-start;
-        }
-        .main-content {
-            flex: 1;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        /* Widget Curs BNR - Partea Dreaptă */
-        .bnr-sidebar {
-            width: 280px;
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            border-top: 4px solid #004a99;
-        }
-        .bnr-sidebar h3 {
-            margin: 0 0 5px 0;
-            font-size: 18px;
-            color: #004a99;
-        }
-        .bnr-date {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 15px;
-            display: block;
-        }
-        .rate-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
-        }
-        .rate-row:last-child {
-            border-bottom: none;
-        }
-        .currency {
-            font-weight: 700;
-            font-size: 16px;
-        }
-        .value {
-            font-family: monospace;
-            font-size: 16px;
-            font-weight: 600;
-            color: #111;
-        }
-        @media (max-width: 768px) {
-            .container { flex-direction: column; }
-            .bnr-sidebar { width: 100%; box-sizing: border-box; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPFX Trading | Curs Valutar Live, Crypto & Info Financiare</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b0e14;
+      --bg-card: #151a24;
+      --border: #252d3d;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Bara de navigare / Brand */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .live-badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: linear-gradient(145deg, #151a24, #10141d);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .warning-banner {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.5rem 1.2rem;
+      background-color: rgba(239, 68, 68, 0.12);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Grid Layouts */
+    .grid-top {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-bottom {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 950px) {
+      .grid-top, .grid-bottom { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .ta-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .bnr-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .currency-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      background: var(--bg-main);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- Conținutul principal -->
-    <main class="main-content">
-        <h1 style="color: black;">Work smart, not hard!</h1>
-        <p><h2 style="color: red;">Pay attention, Day Trading is not a joke!</h2></p>
-        <p>Aici se vor încarca automat info financiare si cursul valutar oficial BNR.</p>
-    </main>
+  <!-- Banda derulanta sus -->
+  <script type="module" src="https://tradingview-widget.com"></script>
+  <tv-ticker-tape symbols="FX_IDC:EURRON,FX_IDC:USDRON,BINANCE:BTCUSDT,BINANCE:ETHUSDT,OANDA:XAUUSD,FOREXCOM:SPXUSD" theme="dark"></tv-ticker-tape>
 
-    <!-- Bara laterală dreapta - Curs BNR -->
-    <aside class="bnr-sidebar">
-        <h3>Curs Valutar BNR</h3>
-        <span class="bnr-date" id="bnr-date">Se încarcă data...</span>
+  <!-- Header Brand -->
+  <header>
+    <div class="brand">GPFX <span>Trading</span></div>
+    <div class="live-badge">● PIAȚĂ LIVE</div>
+  </header>
 
-        <div class="rate-row">
-            <span class="currency">🇪🇺 EUR</span>
-            <span class="value" id="eur-rate">...</span>
+  <main class="container">
+    <!-- Sectiunea Principala -->
+    <section class="hero">
+      <h1>Work smart, not hard!</h1>
+      <div class="warning-banner">⚠️ Pay attention, Day Trading is not a joke!</div>
+      <p>Portalul tău pentru informații financiare, cursul valutar oficial BNR, cotații interbancare, crypto și analiză tehnică în timp real.</p>
+    </section>
+
+    <!-- Randul 1: Curs BNR + Cotatii Multi-Activ (Forex, Crypto, Aur & Indici) -->
+    <div class="grid-top">
+      <!-- Coloana Stanga: Curs BNR -->
+      <div class="card">
+        <h3>🏦 Curs Valutar Oficial BNR</h3>
+        <div id="bnr-date" class="bnr-date">Se încarcă data...</div>
+        
+        <div class="currency-row">
+          <span>🇪🇺 EUR</span>
+          <span id="eur-bnr">...</span>
         </div>
-        <div class="rate-row">
-            <span class="currency">🇺🇸 USD</span>
-            <span class="value" id="usd-rate">...</span>
+        
+        <div class="currency-row">
+          <span>🇺🇸 USD</span>
+          <span id="usd-bnr">...</span>
         </div>
-    </aside>
-</div>
 
-<h3>Cotații Valutare Interbancare (Timp Real)</h3>
-<div class="tradingview-widget-container">
-  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
-  { "width": "100%", "height": 320, "locale": "ro", "colorTheme": "light", "symbolsGroups": [ { "name": "Valute", "symbols": [ { "name": "FX_IDC:EURRON" }, { "name": "FX_IDC:USDRON" }, { "name": "FX_IDC:CHFRON" }, { "name": "FX_IDC:GBPRON" } ] } ] }
-  </script>
-</div>
+        <div class="currency-row">
+          <span>🇨🇭 CHF</span>
+          <span id="chf-bnr">...</span>
+        </div>
 
-<script>
-    async function loadBNR() {
-        try {
-            const response = await fetch('./bnr.xml?v=' + Date.now());
-            const xmlText = await response.text();
-            const xmlDoc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        <div class="currency-row">
+          <span>🇬🇧 GBP</span>
+          <span id="gbp-bnr">...</span>
+        </div>
+      </div>
 
-            const date = xmlDoc.querySelector('Cube').getAttribute('date');
-            document.getElementById('bnr-date').textContent = `Curs oficial BNR (${date})`;
+      <!-- Coloana Dreapta: Tabel cu Tab-uri (Valute, Crypto, Aur & Indici) -->
+      <div class="card">
+        <h3>📈 Cotații Live: Valute, Crypto, Aur & Indici</h3>
+        <div class="tradingview-widget-container">
+          <script type="text/javascript" src="https://tradingview.com" async>
+          {
+            "width": "100%",
+            "height": 360,
+            "locale": "ro",
+            "colorTheme": "dark",
+            "isTransparent": true,
+            "symbolsGroups": [
+              {
+                "name": "Valute (RON)",
+                "symbols": [
+                  { "name": "FX_IDC:EURRON", "displayName": "EUR / RON" },
+                  { "name": "FX_IDC:USDRON", "displayName": "USD / RON" },
+                  { "name": "FX_IDC:CHFRON", "displayName": "CHF / RON" },
+                  { "name": "FX_IDC:GBPRON", "displayName": "GBP / RON" }
+                ]
+              },
+              {
+                "name": "Top Crypto",
+                "symbols": [
+                  { "name": "BINANCE:BTCUSDT", "displayName": "Bitcoin (BTC)" },
+                  { "name": "BINANCE:ETHUSDT", "displayName": "Ethereum (ETH)" },
+                  { "name": "BINANCE:SOLUSDT", "displayName": "Solana (SOL)" },
+                  { "name": "BINANCE:XRPUSDT", "displayName": "XRP" },
+                  { "name": "BINANCE:BNBUSDT", "displayName": "BNB" }
+                ]
+              },
+              {
+                "name": "Aur & Indici",
+                "symbols": [
+                  { "name": "OANDA:XAUUSD", "displayName": "Aur (XAU/USD)" },
+                  { "name": "OANDA:XAGUSD", "displayName": "Argint (XAG/USD)" },
+                  { "name": "FOREXCOM:SPXUSD", "displayName": "S&P 500" },
+                  { "name": "FOREXCOM:NSXUSD", "displayName": "Nasdaq 100" },
+                  { "name": "TVC:DXY", "displayName": "Indicele Dolarului (DXY)" }
+                ]
+              }
+            ]
+          }
+          </script>
+        </div>
+      </div>
+    </div>
 
-            xmlDoc.querySelectorAll('Rate').forEach(rate => {
-                const currency = rate.getAttribute('currency');
-                if (currency === 'EUR') document.getElementById('eur-rate').textContent = `${rate.textContent} RON`;
-                if (currency === 'USD') document.getElementById('usd-rate').textContent = `${rate.textContent} RON`;
-            });
-        } catch (e) {
-            document.getElementById('bnr-date').textContent = 'Se pregătește cursul...';
-        }
-    }
-    loadBNR();
-</script>
+    <!-- Randul 2: Calendar Economic + Analiza Tehnica (Buy/Sell) -->
+    <div class="grid-bottom">
+      <!-- Calendar Economic -->
+      <div class="card">
+        <h3>📅 Calendar Economic (Știri Macro)</h3>
+        <div class="tradingview-widget-container">
+          <script type="text/javascript" src="https://tradingview.com" async>
+          {
+            "width": "100%",
+            "height": 420,
+            "colorTheme": "dark",
+            "isTransparent": true,
+            "locale": "ro",
+            "importanceFilter": "0,1",
+            "countryFilter": "us,eu,gb,ch,ro"
+          }
+          </script>
+        </div>
+      </div>
 
-<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js"></script>
-<tv-ticker-tape symbols="FX_IDC:EURRON,FX_IDC:USDRON,FX_IDC:CHFRON,FX_IDC:GBPRON" theme="light"></tv-ticker-tape>
+      <!-- Indicator Analiza Tehnica -->
+      <div class="card">
+        <h3>🧭 Semnale Analiză Tehnică (Buy / Sell)</h3>
+        <div class="ta-grid">
+          <!-- Widget EUR/USD -->
+          <div class="tradingview-widget-container">
+            <script type="text/javascript" src="https://tradingview.com" async>
+            {
+              "interval": "1h",
+              "width": "100%",
+              "isTransparent": true,
+              "height": 400,
+              "symbol": "FX:EURUSD",
+              "showIntervalTabs": true,
+              "displayMode": "single",
+              "locale": "ro",
+              "colorTheme": "dark"
+            }
+            </script>
+          </div>
+
+          <!-- Widget Bitcoin -->
+          <div class="tradingview-widget-container">
+            <script type="text/javascript" src="https://tradingview.com" async>
+            {
+              "interval": "1h",
+              "width": "100%",
+              "isTransparent": true,
+              "height": 400,
+              "symbol": "BINANCE:BTCUSDT",
+              "showIntervalTabs": true,
+              "displayMode": "single",
+              "locale": "ro",
+              "colorTheme": "dark"
+            }
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 <strong>GPFX Trading</strong>. Toate drepturile rezervate. Tranzacționarea implică riscuri financiare.
+  </footer>
 
 </body>
 </html>
